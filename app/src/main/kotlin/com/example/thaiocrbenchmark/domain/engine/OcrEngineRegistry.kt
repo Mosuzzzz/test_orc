@@ -30,7 +30,9 @@ class OcrEngineRegistry(
                     OcrEngineType.ML_KIT to MlKitOcrEngine(),
                     OcrEngineType.TESSERACT to TesseractOcrEngine(PreprocessingMode.ORIGINAL),
                     OcrEngineType.TESSERACT_PREPROCESSED to TesseractOcrEngine(PreprocessingMode.PREPROCESSED),
-                    OcrEngineType.LOCAL_ONNX to LocalOnnxOcrEngine()
+                    OcrEngineType.LOCAL_ONNX to LocalOnnxOcrEngine(),
+                    OcrEngineType.PADDLE_OCR to PaddleOcrEngine(PreprocessingMode.ORIGINAL),
+                    OcrEngineType.PADDLE_OCR_PREPROCESSED to PaddleOcrEngine(PreprocessingMode.PREPROCESSED)
                 )
             )
         }

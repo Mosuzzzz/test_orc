@@ -159,6 +159,28 @@ fun ResultDetailScreen(
                         )
                     }
 
+                    // Show detection / recognition breakdown if available (PaddleOCR)
+                    if (record.ocrResult.detectionTimeMs != null || record.ocrResult.recognitionTimeMs != null) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            MetricCard(
+                                label = "Detection Time",
+                                value = record.ocrResult.detectionTimeMs?.toString() ?: "N/A",
+                                unit = if (record.ocrResult.detectionTimeMs != null) "ms" else "",
+                                icon = Icons.Default.Search,
+                                color = Color(0xFF7C3AED),
+                                modifier = Modifier.weight(1f)
+                            )
+                            MetricCard(
+                                label = "Recognition Time",
+                                value = record.ocrResult.recognitionTimeMs?.toString() ?: "N/A",
+                                unit = if (record.ocrResult.recognitionTimeMs != null) "ms" else "",
+                                icon = Icons.Default.TextFields,
+                                color = Color(0xFF0891B2),
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         MetricCard(
                             label = "OCR Confidence",

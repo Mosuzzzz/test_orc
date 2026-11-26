@@ -75,6 +75,9 @@ dependencies {
     // Tesseract 5 for Android (Tesseract4Android with OpenMP multi-threading)
     implementation("cz.adaptech.tesseract4android:tesseract4android-openmp:4.9.0")
 
+    // ONNX Runtime Android (PP-OCRv5 paddle models)
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.19.2")
+
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")

@@ -29,6 +29,18 @@ enum class OcrEngineType(
         displayName = "Local ONNX / MobileNet",
         provider = "ONNX Runtime Mobile",
         version = "1.19.0"
+    ),
+    PADDLE_OCR(
+        id = "paddle_ocr",
+        displayName = "PaddleOCR PP-OCRv5 Thai",
+        provider = "PaddlePaddle / ONNX Runtime",
+        version = "5.0-mobile"
+    ),
+    PADDLE_OCR_PREPROCESSED(
+        id = "paddle_ocr_preprocessed",
+        displayName = "PaddleOCR PP-OCRv5 Thai (Preprocessed)",
+        provider = "PaddlePaddle / ONNX Runtime + Preprocess",
+        version = "5.0-mobile"
     );
 
     companion object {
@@ -59,7 +71,10 @@ data class OcrResult(
     val peakMemoryKb: Long?, // null if not measurable
     val isSuccess: Boolean,
     val errorMessage: String? = null,
-    val extractedFields: SlipFields = SlipFields()
+    val extractedFields: SlipFields = SlipFields(),
+    // Optional per-stage timings (populated by engines that support it, e.g. PaddleOCR)
+    val detectionTimeMs: Long? = null,
+    val recognitionTimeMs: Long? = null
 ) {
     companion object {
         fun failure(
@@ -103,7 +118,10 @@ data class BenchmarkMetrics(
     val recipientSimilarity: Float, // 0.0 .. 1.0
     val processingTimeMs: Long,
     val peakMemoryKb: Long?,
-    val confidence: Float?
+    val confidence: Float?,
+    // Optional per-stage timings (populated by PaddleOCR)
+    val detectionTimeMs: Long? = null,
+    val recognitionTimeMs: Long? = null
 )
 
 data class SlipItem(

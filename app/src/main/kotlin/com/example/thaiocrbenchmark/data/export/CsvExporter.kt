@@ -48,7 +48,9 @@ object CsvExporter {
                 "extracted_recipient",
                 "gt_recipient",
                 "error_message",
-                "raw_ocr_text"
+                "raw_ocr_text",
+                "detection_time_ms",
+                "recognition_time_ms"
             ).joinToString(",")
         ).append("\n")
 
@@ -95,7 +97,9 @@ object CsvExporter {
                 escapeCsv(ext.recipientName ?: ""),
                 escapeCsv(gt?.recipientName ?: ""),
                 escapeCsv(r.ocrResult.errorMessage ?: ""),
-                escapeCsv(r.ocrResult.rawText)
+                escapeCsv(r.ocrResult.rawText),
+                r.ocrResult.detectionTimeMs?.toString() ?: "N/A",
+                r.ocrResult.recognitionTimeMs?.toString() ?: "N/A"
             )
             sb.append(row.joinToString(",")).append("\n")
         }

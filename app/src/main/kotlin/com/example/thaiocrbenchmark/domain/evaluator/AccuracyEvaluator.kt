@@ -41,7 +41,9 @@ object AccuracyEvaluator {
             recipientSimilarity = recipientSimilarity,
             processingTimeMs = result.processingTimeMs,
             peakMemoryKb = result.peakMemoryKb,
-            confidence = result.confidence
+            confidence = result.confidence,
+            detectionTimeMs = result.detectionTimeMs,
+            recognitionTimeMs = result.recognitionTimeMs
         )
     }
 }
