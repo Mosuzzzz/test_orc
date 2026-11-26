@@ -11,12 +11,8 @@ local.properties
 
 # IDE
 .idea/
-*.imlgradle-wrapper.jar
-/.gradle
+*.iml
 /captures/
-/gradlew
-/gradlew.bat
-/local.properties
 GeneratedPluginRegistrant.java
 .cxx/
 
