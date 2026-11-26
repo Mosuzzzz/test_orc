@@ -1,4 +1,17 @@
-gradle-wrapper.jar
+# Gradle
+.gradle/
+build/
+
+# Android build
+app/build/
+*/build/
+
+# Local configuration
+local.properties
+
+# IDE
+.idea/
+*.imlgradle-wrapper.jar
 /.gradle
 /captures/
 /gradlew

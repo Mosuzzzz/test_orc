@@ -14,9 +14,15 @@ enum class OcrEngineType(
     ),
     TESSERACT(
         id = "tesseract",
-        displayName = "Tesseract OCR",
-        provider = "TessBaseAPI (Tesseract 5)",
-        version = "5.3.4"
+        displayName = "Tesseract 5 (Original)",
+        provider = "Tesseract4Android (tha+eng)",
+        version = "5.5.1"
+    ),
+    TESSERACT_PREPROCESSED(
+        id = "tesseract_preprocessed",
+        displayName = "Tesseract 5 (Preprocessed)",
+        provider = "Tesseract4Android + Preprocess",
+        version = "5.5.1"
     ),
     LOCAL_ONNX(
         id = "local_onnx",

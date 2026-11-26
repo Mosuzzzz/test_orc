@@ -1,6 +1,7 @@
 package com.example.thaiocrbenchmark.domain.engine
 
 import android.content.Context
+import com.example.thaiocrbenchmark.domain.evaluator.PreprocessingMode
 import com.example.thaiocrbenchmark.domain.model.OcrEngineType
 
 class OcrEngineRegistry(
@@ -27,7 +28,8 @@ class OcrEngineRegistry(
             return OcrEngineRegistry(
                 mapOf(
                     OcrEngineType.ML_KIT to MlKitOcrEngine(),
-                    OcrEngineType.TESSERACT to TesseractOcrEngine(),
+                    OcrEngineType.TESSERACT to TesseractOcrEngine(PreprocessingMode.ORIGINAL),
+                    OcrEngineType.TESSERACT_PREPROCESSED to TesseractOcrEngine(PreprocessingMode.PREPROCESSED),
                     OcrEngineType.LOCAL_ONNX to LocalOnnxOcrEngine()
                 )
             )

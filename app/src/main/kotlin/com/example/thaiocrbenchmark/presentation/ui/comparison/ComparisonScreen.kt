@@ -86,7 +86,7 @@ fun ComparisonScreen(
                     ) {
                         // Header row
                         Row(modifier = Modifier.padding(bottom = 8.dp)) {
-                            TableHeaderCell("Engine", 140.dp)
+                            TableHeaderCell("Engine", 170.dp)
                             TableHeaderCell("Avg CER", 85.dp)
                             TableHeaderCell("Avg WER", 85.dp)
                             TableHeaderCell("Avg Speed", 90.dp)
@@ -105,7 +105,7 @@ fun ComparisonScreen(
                                 modifier = Modifier.padding(vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                TableCell(engineType.displayName, 140.dp, isBold = true)
+                                TableCell(engineType.displayName, 170.dp, isBold = true)
 
                                 if (engineRecords.isNotEmpty()) {
                                     val avgCer = engineRecords.map { it.metrics!!.cer }.average().toFloat() * 100

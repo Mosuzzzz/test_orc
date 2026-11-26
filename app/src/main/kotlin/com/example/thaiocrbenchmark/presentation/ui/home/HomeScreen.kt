@@ -188,15 +188,21 @@ fun HomeScreen(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 EngineStatusItem(
                     name = "Google ML Kit (On-Device)",
-                    provider = "Google Play Vision",
+                    provider = "Google Vision On-Device",
                     isReady = true,
                     statusText = "Ready for offline local inference"
                 )
                 EngineStatusItem(
-                    name = "Tesseract OCR (TessBaseAPI)",
-                    provider = "Tesseract 5 / Adaptech",
-                    isReady = false,
-                    statusText = "Common interface ready (Awaiting traineddata)"
+                    name = "Tesseract 5 (Original)",
+                    provider = "Tesseract4Android (tha+eng)",
+                    isReady = true,
+                    statusText = "Ready for offline local inference (tessdata_best)"
+                )
+                EngineStatusItem(
+                    name = "Tesseract 5 (Preprocessed)",
+                    provider = "Tesseract4Android + Preprocess",
+                    isReady = true,
+                    statusText = "Ready with Grayscale, Contrast, Denoise, Otsu"
                 )
                 EngineStatusItem(
                     name = "Local ONNX / MobileNet OCR",
